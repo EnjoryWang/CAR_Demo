@@ -1,21 +1,25 @@
 #include "usart.h"
-#include"main.h"
+#include "main.h"
 #include "string.h"
 #include "stdio.h"
 #include "motor_control.h"
+//extern UART_HandleTypeDef huart1;
 
-extern UART_HandleTypeDef huart1;
-
-void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
 {
     if(huart->Instance == USART1)
     {
-       uint8_t rx_buffer[sizeof(USART1_Data.length)];
-       HAL_UART_Receive_IT(&huart1, rx_buffer, sizeof(rx_buffer));
-       memset(rx_buffer, 0, sizeof(rx_buffer));
-       Data_Proccess((char*)rx_buffer);
-       HAL_UART_Receive_DMA(&huart1, rx_buffer, strlen((char*)rx_buffer));
-        // Handle USART1 receive complete interrupt
+        char cmd_buffer[255+ 1] = {0}; // +1 for null terminator
+				memset(cmd_buffer,0,sizeof(cmd_buffer));
+        memcpy(cmd_buffer,huart->pRxBuffPtr, Size);
+
+        // Process the received command
+        Data_Proccess(cmd_buffer);
+				memset(huart->pRxBuffPtr,0,256);
+        HAL_UART_DMAStop(huart);
+        // Restart reception for next command
+        HAL_UARTEx_ReceiveToIdle_DMA(huart, huart->pRxBuffPtr, 256);
+        __HAL_DMA_DISABLE_IT(huart->hdmarx, DMA_IT_HT);
     }
 }
 
@@ -28,6 +32,7 @@ temp_data++;
 
 if(sscanf(cmd,"Translation_Left %hu",&USART1_Data.data)==1)
 {
+//    const uint16_t speed = USART1_Data.data;
     Translation_Left(USART1_Data.data);
     // Process SET DIRECTION command
 }
@@ -49,6 +54,7 @@ else if(strcmp(cmd,"START")==0)
 }   
 else if(sscanf(cmd,"Turn_Left %hu",&USART1_Data.data)==1)
 {
+
     Turn_Left(USART1_Data.data);
     // Process TURN LEFT command
 }
@@ -66,9 +72,5 @@ else if(sscanf(cmd,"Forward %hu",&USART1_Data.data)==1)
 {
     Move_Forward(USART1_Data.data);
 }
-else
-{
-    HAL_UART_Transmit_DMA(&huart1, (uint8_t *)"Unknown Command\r\n", strlen("Unknown Command\r\n"));
-    // Handle unknown command
 }
-}
+

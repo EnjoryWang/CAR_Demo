@@ -1,10 +1,10 @@
 --cpu Cortex-M3
 "car_demo\startup_stm32f103xb.o"
+"car_demo\usart.o"
+"car_demo\motor_control.o"
 "car_demo\main.o"
 "car_demo\stm32f1xx_it.o"
 "car_demo\stm32f1xx_hal_msp.o"
-"car_demo\usart.o"
-"car_demo\motor_control.o"
 "car_demo\stm32f1xx_hal_gpio_ex.o"
 "car_demo\stm32f1xx_hal_tim.o"
 "car_demo\stm32f1xx_hal_tim_ex.o"

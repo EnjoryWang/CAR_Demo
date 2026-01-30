@@ -29,3 +29,4 @@ car_demo\motor_control.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.
 car_demo\motor_control.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h
 car_demo\motor_control.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h
 car_demo\motor_control.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+car_demo\motor_control.o: ../Core/Inc/usart.h

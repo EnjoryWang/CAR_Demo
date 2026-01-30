@@ -12,4 +12,5 @@ typedef struct {
 } USART_Def;
 void Data_Proccess(char* cmd);
 extern USART_Def USART1_Data;
+
 #endif // USART_H
